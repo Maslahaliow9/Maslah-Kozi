@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maslah Kozi – KCSE Career Guide | Mean Grade, Cluster Points &amp; Courses in Kenya</title>
+<meta name="description" content="Enter your KCSE grades and see your mean grade, estimated KUCCPS cluster points and the degree, diploma, certificate and artisan courses you can study in Kenya.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0a1f5c"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Maslah Kozi – Your Smart Guide to Higher Education in Kenya"><meta property="og:description" content="Check your KCSE grades, find your courses."><meta property="og:image" content="og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="index.css"></head><body>
+<div id="ld"><img src="emblem.png" alt="Maslah Kozi"></div>
+<nav><div class="w"><a class="lg" href="#top"><img src="emblem.png" alt="Maslah Kozi logo">Maslah Kozi</a><button class="bg" id="bg" aria-label="Menu"><i></i><i></i><i></i></button></div></nav>
+<div id="mn"><a href="#levels">Study levels</a><a href="#how">How it works</a><a href="#app">Check grades</a><a href="#plans">Plans</a><a href="#founder">Founder</a></div>
+<header class="hero" id="top"><div class="w"><div class="hblock"><span class="tag">KCSE 2026 &amp; 2027</span><h1>Your grades. <em>Your course.</em> Your future.</h1><p>Know your mean grade, your estimated cluster points and every degree, diploma and certificate you can aim for, in one minute.</p></div></div></header>
+<div class="find"><div class="w"><h2>Check your grades free</h2><form onsubmit="event.preventDefault();go()"><input id="hn" placeholder="Your name"><button class="btn n" type="submit">Start</button></form></div></div>
+<section id="levels"><div class="w"><div class="sp"><div class="rv"><div class="ey">Every path counts</div><h2>Four study levels. One clear plan.</h2><p class="m" style="font-size:1.05rem">From university degrees to hands-on artisan skills, see where your results can take you and what each level needs.</p></div><div class="ph rv"><img src="books.jpg" alt="Books for KCSE, university, diploma, certificate and artisan levels" loading="lazy"></div></div>
+<div class="lv rv"><div style="background:#6d28d9"><i>C+ and above</i><b>Degree</b><span>University programmes in medicine, engineering, law, business and more.</span></div><div style="background:#0a8a4a"><i>C- and above</i><b>Diploma</b><span>Practical career courses at colleges and technical universities.</span></div><div style="background:var(--blue)"><i>D and above</i><b>Certificate</b><span>Fast, skills-focused training that gets you working.</span></div><div style="background:#e86a00"><i>E and above</i><b>Artisan</b><span>Trade skills: welding, tailoring, building and more.</span></div></div></div></section>
+<section id="how" style="background:var(--paper)"><div class="w"><div class="rv"><div class="ey">Why Maslah Kozi</div><h2>Built to guide Kenyan students</h2></div>
+<div class="cards"><div class="card rv"><div class="im"><img src="thumbs.jpg" alt="Smiling student" loading="lazy"></div><div class="tx"><span class="tag">Plan early</span><h3>Know your options before results day</h3><p>Enter expected grades and plan your choices with confidence.</p></div></div>
+<div class="card rv"><div class="im"><img src="campus.jpg" alt="University campus" loading="lazy"></div><div class="tx"><span class="tag">Institutions</span><h3>See where each course is offered</h3><p>Universities, colleges and TVETs listed against every programme.</p></div></div>
+<div class="card rv"><div class="im"><img src="laptop.jpg" alt="Maslah Kozi on a laptop" loading="lazy"></div><div class="tx"><span class="tag">Reports</span><h3>Download your report and slip</h3><p>Two beautiful PDFs, ready to share with parents and teachers.</p></div></div></div></div></section>
+<section id="app"><div class="w"><div class="rv"><div class="ey" style="color:var(--navy)">Grade checker</div><h2>Enter your KCSE grades</h2></div>
+<div class="box rv"><label>Your name</label><input id="nm" placeholder="Full name"><div class="g" id="subs"></div><button onclick="calc()">See my results →</button><button class="s" id="inst" onclick="install()" style="display:none">Install app</button></div>
+<div id="res" class="hide"></div>
+<div class="box rv" id="pay"><h3 style="margin-bottom:8px">Unlock the full guide · KES 100</h3><ol class="m"><li>M-Pesa → Send Money to <b>0790493563</b> (Maslah) → KES 100.</li><li>Copy the M-Pesa code from the SMS.</li><li>Enter your phone and the code below.</li></ol>
+<label>Your phone</label><input id="ph" inputmode="tel" placeholder="07XXXXXXXX"><label>M-Pesa code</label><input id="cd" placeholder="SJK4X8ABCD" style="text-transform:uppercase"><button class="y" onclick="submitPay()">Submit payment</button><button class="s" onclick="check()">I already paid – unlock</button><div id="pm" class="m" style="margin-top:10px"></div></div></div></section>
+<section id="plans"><div class="w"><div class="rv" style="text-align:center"><div class="ey">Plans</div><h2>Start free. Go deeper for KES 100.</h2></div>
+<div class="pr rv"><div class="pc"><h3>Free</h3><div class="pp">KES 0</div><ul><li>Mean grade &amp; points</li><li>Levels you qualify for</li><li>Course names</li></ul><a class="btn n" href="#app">Start free</a></div>
+<div class="pc pm"><h3>Premium</h3><div class="pp">KES 100</div><ul><li>Cluster points for every course</li><li>Likely / Possible / Reach rating</li><li>Past cut-off bands &amp; institutions</li><li>KUCCPS placement guide</li><li>Report PDF + result slip PDF</li></ul><a class="btn" href="#pay">Unlock now</a></div></div></div></section>
+<div class="band"><div class="w" style="padding-top:38px;padding-bottom:38px"><div><b id="cnt">36</b><span>Programmes</span></div><div><b>4</b><span>Study levels</span></div><div><b>2</b><span>PDF downloads</span></div><div><b>1 min</b><span>To your results</span></div></div></div>
+<section class="cta"><div class="w rv"><h2>Your success is our mission</h2><a class="btn" href="#app">Check my grades free</a></div></section>
+<section id="founder"><div class="w fd"><div class="fp rv"><img src="emblem.png" alt="Maslah Kozi"></div><div class="rv"><div class="ey" style="color:var(--green)">Meet the founder</div><h2>Maslah Aliow Abdow</h2>
+<div class="tg"><span>Researcher</span><span>Founder</span><span>Freelancer</span><span>Innovator</span></div>
+<p style="color:#c9d1e6;max-width:560px">A Kenyan student and developer who turns ideas into practical tools, from AI and education to business apps, with a focus on problems Kenyans face every day. Studied at Takaba Boys' Senior School and builds Progressive Web Apps, AI products and cloud tools.</p>
+<div class="pj"><a href="https://duka-debt.maslahaliow9.workers.dev/" target="_blank" rel="noopener"><b>Duka Debt</b><small>Debt records for shops</small></a><div><b>Maslah Academy AI</b><small>AI-powered learning</small></div><div><b>Maslah Kozi</b><small>KCSE career guidance</small></div></div>
+<a class="btn" href="https://maslahaliow.pages.dev" target="_blank" rel="noopener">View portfolio</a></div></div></section>
+<footer><div class="w"><h4>SHARE</h4><div class="ic" id="sh"></div><img class="fl" src="logo.jpg" alt="Maslah Kozi – Plan Build Achieve"><div class="lk"><a href="#levels">Levels</a><a href="#app">Check grades</a><a href="#plans">Plans</a><a href="#founder">Founder</a></div>
+<h4>CONTACT</h4><div class="ic" id="ct"></div><div class="cp">© 2026 Maslah Kozi · Founded by Maslah Aliow Abdow · Made in Kenya 🇰🇪<br>Estimates use the published KUCCPS cluster formula and past cut-off bands.</div></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+<script>
+const $$=i=>document.getElementById(i),I=s=>`https://cdn.jsdelivr.net/npm/simple-icons@11.14.0/icons/${s}.svg`,u=encodeURIComponent(location.href.split("#")[0]),t=encodeURIComponent("Check your KCSE grades and find your courses with Maslah Kozi:");
+const mk=(a,x)=>a.map(([n,s,h])=>`<a href="${h}" target="_blank" rel="noopener" aria-label="${n}"><img src="${I(s)}" alt="${n}"></a>`).join("");
+$$("sh").innerHTML=mk([["WhatsApp","whatsapp",`https://wa.me/?text=${t}%20${u}`],["Facebook","facebook",`https://www.facebook.com/sharer/sharer.php?u=${u}`],["X","x",`https://twitter.com/intent/tweet?text=${t}&url=${u}`],["Telegram","telegram",`https://t.me/share/url?url=${u}&text=${t}`]]);
+$$("ct").innerHTML=mk([["WhatsApp","whatsapp","https://wa.me/254790493563"],["Email","gmail","mailto:maslahaliow999@gmail.com"],["GitHub","github","https://github.com/Maslahaliow9"]]);
+function go(){$$("nm").value=$$("hn").value;$$("app").scrollIntoView()}
+$$("bg").onclick=()=>$$("mn").classList.toggle("o");document.querySelectorAll("#mn a").forEach(a=>a.onclick=()=>$$("mn").classList.remove("o"));
+addEventListener("load",()=>setTimeout(()=>$$("ld").classList.add("x"),500));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach((e,i)=>{e.style.transitionDelay=(i%3)*.1+"s";io.observe(e)});
+</script></body></html>
