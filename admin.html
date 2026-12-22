@@ -1,17 +1,18 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barua Admin</title>
-<style>body{font-family:system-ui;max-width:800px;margin:auto;padding:16px}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #8884;text-align:left;font-size:.9rem}button{padding:7px 12px;border:0;border-radius:6px;background:#0a7d3e;color:#fff;cursor:pointer}button.x{background:#c0392b}input{padding:9px;margin:4px 0;width:100%}.hide{display:none}</style></head><body>
-<h2>Maslah Kozi Admin – Admin</h2>
-<div id="login"><input id="em" placeholder="Admin email"><input id="pw" type="password" placeholder="Password"><button onclick="login()">Login</button><p id="le"></p></div>
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Maslah Kozi Admin</title>
+<style>body{font-family:system-ui;max-width:860px;margin:auto;padding:16px;background:#f4f7ff}table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden}td,th{padding:10px;border-bottom:1px solid #dfe6f7;text-align:left;font-size:.88rem}button{padding:8px 14px;border:0;border-radius:99px;background:#0a1f5c;color:#fff;cursor:pointer}button.x{background:#d7263d}input{padding:11px;margin:4px 0;width:100%;border-radius:12px;border:1px solid #ccd}.hide{display:none}</style></head><body>
+<h2>Maslah Kozi – Admin</h2>
+<div id="login"><p>Log in with the same email and password you use on the site.</p><input id="em" placeholder="Admin email"><input id="pw" type="password" placeholder="Password"><button onclick="login()">Login</button><p id="le"></p></div>
 <div id="app" class="hide"><button onclick="load()">Refresh</button> <button class="x" onclick="sb.auth.signOut().then(()=>location.reload())">Logout</button>
-<h3>Payments</h3><table><thead><tr><th>Phone</th><th>Code</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<h3>Payments</h3><table><thead><tr><th>Email</th><th>Phone</th><th>M-Pesa code</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL="https://asvynnmsullvthvykoas.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzdnlubm1zdWxsdnRodnlrb2FzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NzE0MTIsImV4cCI6MjExMzQ0NzQxMn0.o949ikvhks2MKuBlkK9X4-vkGJ1-X0ZnAyPBABN_y8E";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);const $=i=>document.getElementById(i);
+const SUPABASE_URL="https://asvynnmsullvthvykoas.supabase.co",SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzdnlubm1zdWxsdnRodnlrb2FzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4NzE0MTIsImV4cCI6MjExMzQ0NzQxMn0.o949ikvhks2MKuBlkK9X4-vkGJ1-X0ZnAyPBABN_y8E"
+;
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY),$=i=>document.getElementById(i);
 async function login(){const{error}=await sb.auth.signInWithPassword({email:$("em").value,password:$("pw").value});if(error)$("le").textContent=error.message;else start()}
 async function start(){const{data}=await sb.auth.getSession();if(!data.session)return;$("login").classList.add("hide");$("app").classList.remove("hide");load()}
-async function load(){const{data}=await sb.from("kozi_payments").select("*").order("created_at",{ascending:false});
-$("rows").innerHTML=(data||[]).map(r=>`<tr><td>${r.phone}</td><td>${r.mpesa_code}</td><td>${r.status}${r.expires_at?"<br><small>until "+r.expires_at.slice(0,10)+"</small>":""}</td><td>${r.status=="pending"?`<button onclick="set(${r.id},true)">✔ Paid</button> <button class="x" onclick="set(${r.id},false)">✖</button>`:""}</td></tr>`).join("")}
-async function set(id,ok){const u=ok?{status:"approved",expires_at:new Date(Date.now()+30*864e5).toISOString()}:{status:"rejected"};await sb.from("kozi_payments").update(u).eq("id",id);load()}
+async function load(){const{data,error}=await sb.from("kozi_payments").select("*").order("created_at",{ascending:false});if(error){$("rows").innerHTML="<tr><td colspan=5>"+error.message+"</td></tr>";return}
+$("rows").innerHTML=(data||[]).map(r=>`<tr><td>${r.email||""}</td><td>${r.phone}</td><td>${r.mpesa_code}</td><td>${r.status}${r.used_at?" · used":""}</td><td>${r.status=="pending"?`<button onclick="set(${r.id},true)">✔ Paid</button> <button class="x" onclick="set(${r.id},false)">✖</button>`:""}</td></tr>`).join("")}
+async function set(id,ok){await sb.from("kozi_payments").update({status:ok?"approved":"rejected"}).eq("id",id);load()}
 start();
 </script></body></html>
