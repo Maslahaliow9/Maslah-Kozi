@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 
-Sitemap: https://maslah-kozi.maslahaliow9.workers.dev/sitemap.xml
+Sitemap: https://maslah-kozi.maslahaliow9.workers.dev/sitemap-kozi.xml
