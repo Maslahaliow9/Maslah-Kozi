@@ -1,16 +1,25 @@
-# Maslah Kozi – KCSE Career Guide (PWA)
-Plan · Build · Achieve. Enter KCSE grades → mean grade, levels, estimated cluster points, matching courses, PDF report and result slip.
+# Maslah Kozi: KCSE Career Guide
 
-## Files
-All files live in the repository root (no folders). Upload everything: index.html, index.css, app.js, courses.json, manifest.json, sw.js, admin.html, supabase.sql, icons and photos.
+Enter KCSE grades to see your mean grade, estimated KUCCPS cluster points and the degree, diploma, certificate and artisan courses you qualify for.
 
-## Backend
-Supabase project `maslah-kozi` is already connected. Schema is in `supabase.sql` (already applied).
-Create your admin login in Supabase → Authentication → Users → Add user, and turn off public sign-ups (Authentication → Sign In / Providers).
-Payments: customer pays to M-Pesa, submits code → open `/admin.html` → tick Paid → customer unlocks for 30 days.
+**Live:** https://maslah-kozi.maslahaliow9.workers.dev
 
-## Updating data
-Edit `courses.json` to refresh programmes and cut-off bands (cluster = √((r/48)×(t/84))×48).
+## Features
+- Course matching from your grades
+- PDF report and result slip
+- Institutions and placement guidance
+- Installs on a phone as an app
 
-## Deploy
-Cloudflare Pages → connect this repo → no build command → output directory `/`. Then add the site to Google Search Console.
+Cluster points are estimates. Confirm cut-offs on the official KUCCPS portal.
+
+## Built with
+HTML, CSS and JavaScript, Supabase, hosted on Cloudflare Workers.
+
+## Updating course data
+Edit `courses.json`.
+
+## Contact
+**Maslah Aliow Abdow**, Kenya
+[Portfolio](https://maslah-aliow-abdow.maslahaliow9.workers.dev) · [LinkedIn](https://www.linkedin.com/in/maslah-aliow-abdow-7258a2392) · maslahaliow9@gmail.com
+
+© Maslah Aliow Abdow. All rights reserved.
